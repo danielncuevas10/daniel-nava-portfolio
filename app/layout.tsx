@@ -15,6 +15,29 @@ export const metadata: Metadata = {
   icons: {
     icon: "/icon.png",
   },
+  openGraph: {
+    title: "Daniel Nava • Engineer",
+    description: "Portfolio of Daniel Nava, a Software Engineer",
+    url: "https://daniel-nava-portfolio.vercel.app",
+    siteName: "Daniel Nava Portfolio",
+    images: [
+      {
+        url: "/icon.png",
+        width: 1200,
+        height: 630,
+        alt: "Daniel Nava Portfolio Preview",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Daniel Nava • Engineer",
+    description: "Portfolio of Daniel Nava, a Software Engineer",
+    images: ["/icon.png"],
+  },
 };
 
 export default function RootLayout({

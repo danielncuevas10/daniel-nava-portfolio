@@ -59,7 +59,7 @@ export default function AboutMe() {
                 marginTop: "4rem",
               }}
             >
-              5+ years building · 12 projects shipped
+              5+ years building
             </h6>
             <div className={styles.data}></div>
           </div>

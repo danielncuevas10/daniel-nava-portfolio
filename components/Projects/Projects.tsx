@@ -67,7 +67,7 @@ export default function Projects() {
             className={filter === "UX-UX Design" ? styles.active : ""}
             onClick={() => setFilter("UX-UX Design")}
           >
-            UX-UX Design
+            UX-UI Design
           </button>
         </div>
       </div>

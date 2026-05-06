@@ -66,7 +66,7 @@
 }
 
 .rightSection {
-    flex: 0 0 50%;
+    flex: 0 0 41%;
     display: flex;
     justify-content: center;
     align-items: center;
