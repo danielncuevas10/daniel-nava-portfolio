@@ -1,0 +1,253 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 48px;
+  padding-left: 5rem;
+  height: 64px;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+
+  transition:
+    background 0.4s ease,
+    border-color 0.4s ease,
+    backdrop-filter 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.navbar.scrolled {
+  background: rgba(10, 10, 10, 0.72);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid rgba(184, 145, 79, 0.12);
+  box-shadow: 0 1px 40px rgba(0, 0, 0, 0.6);
+}
+
+.navbar.menuActive {
+  background: rgba(10, 10, 10, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(184, 145, 79, 0.1);
+}
+
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.logoName {
+  font-size: 1.5rem;
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.85);
+  transition: color 0.3s ease;
+}
+
+.logo:hover .logoName {
+  color: #ffffff;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+
+  color: rgba(255, 255, 255, 0.45);
+  transition: color 0.25s ease;
+}
+
+.link:hover {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.link.active {
+  color: #b8914f;
+}
+
+.dot {
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: #b8914f;
+  opacity: 0;
+  transform: translateY(-2px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.link.active .dot {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 32px;
+  height: 32px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 1001;
+}
+
+.bar {
+  display: block;
+  width: 22px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.7);
+  transform-origin: center;
+  transition: transform 0.3s ease, opacity 0.3s ease, width 0.3s ease, background 0.3s ease;
+}
+
+
+.hamburger.open .bar:nth-child(1) {
+  transform: translateY(3.5px) rotate(45deg);
+  background: #b8914f;
+}
+
+.hamburger.open .bar:nth-child(2) {
+  transform: translateY(-3.5px) rotate(-45deg);
+  background: #b8914f;
+}
+
+
+.drawer {
+  position: fixed;
+  top: 64px;
+  left: 0;
+  right: 0;
+  z-index: 999;
+
+  background: rgba(10, 10, 10, 0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  max-height: 0;
+  overflow: hidden;
+  border-bottom: 1px solid transparent;
+
+  transition:
+    max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.4s ease;
+}
+
+.drawer.drawerOpen {
+  max-height: 280px;
+  border-bottom: 1px solid rgba(184, 145, 79, 0.12);
+}
+
+.drawerLinks {
+  list-style: none;
+  margin: 0;
+  padding: 12px 0 24px;
+}
+
+
+.drawerItem {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.drawerItem.drawerItemVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.drawerLink {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 48px;
+
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.45);
+
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.drawerLink:hover {
+  color: rgba(255, 255, 255, 0.9);
+  padding-left: 56px;
+}
+
+.drawerActive {
+  color: #b8914f !important;
+}
+
+
+.drawerIndex {
+  font-family: "SF Mono", "Fira Code", monospace;
+  font-size: 10px;
+  color: rgba(184, 145, 79, 0.5);
+  letter-spacing: 0.05em;
+  min-width: 20px;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 998;
+  background: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.backdropVisible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 24px;
+  }
+
+
+  .links {
+    display: none;
+  }
+
+
+  .hamburger {
+    display: flex;
+  }
+}

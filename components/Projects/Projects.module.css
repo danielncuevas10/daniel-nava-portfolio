@@ -1,0 +1,291 @@
+.projectSection {
+    min-height: 100vh;
+    width: 100%;
+    display:flex;
+    flex-direction: column;
+    position: relative;
+    margin-top: 2rem;
+    padding-bottom: 5rem;
+}
+
+.title {
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    margin: 0 0 24px;
+    margin-left: 3rem;
+    margin-bottom: 2rem;
+    display: inline-block;
+    position: relative; 
+  }
+  
+  .title::after {
+    content: '';
+    position: absolute;
+    bottom: -0.5rem; 
+    left: 0;
+    height: 5px;
+    background-color: var(--accent); 
+    width: 0;
+    transition: width 2s ease-out;
+  }
+  
+.animateLine::after {
+    width: 80%;
+}
+
+.positions {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.positions button {
+    font-size: 1rem;
+    padding: .5rem 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: .1rem;
+    color: rgba(255,255,255,0.4);
+}
+
+.positions button:hover {
+    filter: brightness(1.2); 
+    transform: translateY(-2px); 
+    cursor: pointer;
+}
+
+button:hover {
+    cursor: pointer;
+    color: white;
+}
+
+.positions button.active {
+    color: white;
+    border-bottom: 2px solid var(--accent);
+}
+
+.projectsGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    padding: 5rem;
+    place-items: center;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #d9d9d915;
+    border-radius: 2rem;
+    padding: 1rem;
+    max-width: 35rem;
+    transition: transform 0.5s ease, border 0.3s ease;
+    max-height: 45rem;
+}
+
+.card:hover {
+    transform: translateY(-.5rem); 
+    transition: 0.3s ease;
+    border: 1px solid rgba(168, 162, 153, 0.466)
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card img {
+    border-radius: 1rem;
+    
+}
+
+.card h5 {
+    font-size: 1rem;
+    margin-top: 1rem;
+    color: var(--color-surface);
+    filter: brightness(55%);
+}
+
+.card h1 {
+    font-size: 2rem;
+    margin: 1rem 0;
+}
+
+.card p {
+    font-size: 1rem;
+    font-weight: 300;
+    letter-spacing: .1rem;
+    margin-bottom: 1rem;
+}
+
+.card h2 {
+    margin: 1.5rem 0 1rem 0;
+    font-weight: 500;
+}
+
+.skillsContainer {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem
+}
+
+.skillBadge {
+    background-color: var(--muted);
+    padding: .3rem 1rem;
+    border-radius: .6rem;
+    font-size: 0.8rem;
+    border: 1px solid var(--border);
+}
+
+.linksContainer {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.linkAndArrow {
+    padding: .3rem 1rem;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.8s ease, transform 0.25s ease;
+}
+
+.linkAndArrow:hover {
+    border-bottom: 1px solid white;
+    transform: translateY(-3px); 
+    filter: brightness(1.5);
+    cursor: pointer;
+}
+
+.linkAndArrow img {
+    filter: invert(60%);
+    cursor: pointer;
+    width: .8rem;
+    height: .8rem;
+}
+
+.arrowDown {
+    transform: rotate(-90deg);
+    transition: transform 0.3s ease;
+}
+
+.linkButton:hover .arrowDown {
+    transform: rotate(-125deg); 
+}
+
+.linkButton {
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap:.5rem
+}
+
+
+@keyframes bounce {
+    0% {
+      transform: translateY(0);
+    }
+    20% {
+      transform: translateY(-8px); 
+    }
+    40% {
+      transform: translateY(0); 
+    }
+    60% {
+      transform: translateY(-4px); 
+    }
+    80% {
+      transform: translateY(0);
+    }
+    100% {
+      transform: translateY(0);
+    }
+  }
+
+
+
+
+    @media (max-width: 1024px) {
+
+    .projectSection {
+        padding-bottom: 2rem;
+    }
+
+    .projectsGrid {
+        display: grid;
+        grid-template-columns: repeat(1, 1fr);
+        gap: 2rem;
+        padding: 5rem;
+        place-items: center;
+    }
+    
+    .card {
+        display: flex;
+        flex-direction: column;
+        border: 1px solid #d9d9d915;
+        border-radius: 2rem;
+        padding: 1rem;
+        max-width: 35rem;
+        transition: transform 0.5s ease, border 0.3s ease;
+        max-height: 45rem;
+    }
+}
+
+
+@media (max-width: 768px) {
+
+    .title {
+        margin: 1rem;
+    }
+
+    .positions button {
+        font-size: .5rem;
+        padding: .5rem 1rem;
+        letter-spacing: 0rem;
+    }
+
+    .projectsGrid {
+        gap: 2rem;
+        padding: 2rem;
+        place-items: center;
+    }
+    
+    .card {
+        display: flex;
+        flex-direction: column;
+        border: 1px solid #d9d9d915;
+        border-radius: 2rem;
+        padding: 1rem;
+        max-width: 35rem;
+        transition: transform 0.5s ease, border 0.3s ease;
+        max-height: 45rem;
+    }
+
+    .card h5 {
+        font-size: .8rem;
+    }
+    
+    .card h1 {
+        font-size: 1.5rem;
+    }
+    
+    .card p {
+        font-size: .8rem;
+    }
+    
+}
