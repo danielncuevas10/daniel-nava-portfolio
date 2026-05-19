@@ -251,3 +251,12 @@
     display: flex;
   }
 }
+
+@media (max-width: 480px) {
+
+  .navbar {
+    padding: 0 12px;
+    padding-left: 1rem;
+  }
+
+}

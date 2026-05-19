@@ -124,3 +124,25 @@
     }
 
 }
+
+@media (max-width: 480px) {
+
+    .contentLeft {
+        padding-left: 1rem;
+    }
+
+    .contentLeft h1 {
+        font-size: 2em;
+        padding: 1rem 0;
+    }
+
+    .contentLeft h2 {
+        font-size: 1rem;
+        font-weight: 800;
+    }
+    
+    .contentLeft h3 {
+        margin-top: 1rem;
+        font-size: .8rem;
+    }
+}
