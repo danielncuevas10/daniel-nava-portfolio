@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import styles from "./SkillsSpects.module.css";
+import styles from "./SkillsSpecs.module.css";
 import { specs, SpecEntry } from "@/data/info";
 
 export default function SpecSheet() {

@@ -11,7 +11,7 @@ export default function Hero() {
   const [text, setText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
   const [loopNum, setLoopNum] = useState(0);
-  const [typingSpeed, setStypingSpeed] = useState(550);
+  const [typingSpeed, setTypingSpeed] = useState(550);
 
   const leftContentSpring = useSpring({
     from: { opacity: 0, x: -30 },
@@ -38,7 +38,7 @@ export default function Hero() {
           : fullText.substring(0, text.length + 1)
       );
 
-      setStypingSpeed(isDeleting ? 30 : 50);
+      setTypingSpeed(isDeleting ? 30 : 50);
 
       if (!isDeleting && text === fullText) {
         setTimeout(() => setIsDeleting(true), 2000);
@@ -90,7 +90,7 @@ export default function Hero() {
             </div>
             <h3 className={styles.about}>{personalInfo.about}</h3>
             <div className={styles.socialMedia}>
-              <a href="https://github.com/danielncuevas10" target="_blank">
+              <a href="https://github.com/danielncuevas10" target="_blank" rel="noopener noreferrer">
                 <img
                   src="/social-media/github.png"
                   className={styles.socialIcons}
@@ -102,6 +102,7 @@ export default function Hero() {
               <a
                 href="https://www.linkedin.com/in/daniel-nava-dev/"
                 target="_blank"
+                rel="noopener noreferrer"
               >
                 <img
                   src="/social-media/linkedin.png"

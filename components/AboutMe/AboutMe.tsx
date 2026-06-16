@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 export default function AboutMe() {
   const [isVisible, setIsVisible] = useState(false);
-  const titleRef = useRef(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
 
   const scrollToNextSection = () => {
     const nextSection = document.getElementById("projects");
@@ -51,16 +51,7 @@ export default function AboutMe() {
             <p className={styles.text}>{personalInfo.about2}</p>
             <p className={styles.text}>{personalInfo.about3}</p>
 
-            <h6
-              style={{
-                color: "var(--text)",
-                opacity: "90%",
-                fontWeight: "600",
-                marginTop: "4rem",
-              }}
-            >
-              5+ years building
-            </h6>
+            <h6 className={styles.statsLabel}>5+ years building</h6>
             <div className={styles.data}></div>
           </div>
           <div className={styles.rightSection}>
@@ -69,6 +60,8 @@ export default function AboutMe() {
                 src={personalInfo.pictureUrl}
                 className={styles.revealedImage}
                 alt="Daniel Nava"
+                loading="lazy"
+                decoding="async"
               />
             </div>
           </div>

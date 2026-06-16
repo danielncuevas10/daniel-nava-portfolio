@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { projects } from "@/data/projects";
 import styles from "@/components/Projects/Projects.module.css";
 import { useTransition, animated, config } from "@react-spring/web";
+import Image from "next/image";
 
 export default function Projects() {
   const [filter, setFilter] = useState("fullstack");
@@ -12,7 +13,7 @@ export default function Projects() {
   );
 
   const [isVisible, setIsVisible] = useState(false);
-  const titleRef = useRef(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
 
   const transitions = useTransition(filteredProjects, {
     keys: (project) => project.id,
@@ -64,8 +65,8 @@ export default function Projects() {
             Data Science
           </button>
           <button
-            className={filter === "UX-UX Design" ? styles.active : ""}
-            onClick={() => setFilter("UX-UX Design")}
+            className={filter === "UI-UX Design" ? styles.active : ""}
+            onClick={() => setFilter("UI-UX Design")}
           >
             UX-UI Design
           </button>
@@ -74,7 +75,6 @@ export default function Projects() {
 
       <div
         className={styles.projectsGrid}
-        style={{ position: "relative", minHeight: "600px" }}
       >
         {transitions((style, project) => (
           <animated.div
@@ -85,7 +85,13 @@ export default function Projects() {
             }}
             className={styles.card}
           >
-            <img src={project.imagePath} alt={project.title} />
+            <Image
+              src={project.imagePath}
+              alt={project.title}
+              width={600}
+              height={380}
+              className={styles.cardImage}
+            />
             <h5>{project.context} </h5>
             <h1>{project.title}</h1>
             <p>{project.description}</p>

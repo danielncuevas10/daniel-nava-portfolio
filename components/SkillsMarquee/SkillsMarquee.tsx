@@ -13,7 +13,7 @@ export default function SkillsMarquee() {
     <div className={styles.container}>
       <div className={styles.scrollWrapper}>
         {displaySkills.map((skill, index) => (
-          <span key={index} className={styles.badge}>
+          <span key={`${skill}-${index}`} className={styles.badge}>
             {skill}
           </span>
         ))}

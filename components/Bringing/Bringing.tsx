@@ -1,4 +1,3 @@
-import { Project } from "@/data/projects";
 import styles from "@/components/Bringing/Bringing.module.css";
 
 export default function Bringing() {
